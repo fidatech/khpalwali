@@ -37,8 +37,23 @@ class DashboardController extends Controller
             sum(case when birth_year > ? then 1 else 0 end) as children, sum(case when birth_year is null then 1 else 0 end) as ageless, sum(case when can_help then 1 else 0 end) as helpers, sum(case when verified_at is not null then 1 else 0 end) as verified", [$adultFrom])->first();
         $orphans = $people()->where('birth_year', '>', $adultFrom)->whereHas('father', fn ($q) => $q->where('is_living', false))->count();
 
-        $byClan = $families()->toBase()->selectRaw('clan_id, count(*) as n')->groupBy('clan_id')->pluck('n', 'clan_id');
-        $labels = Clan::withTrashed()->whereIn('id', $byClan->keys())->get()->keyBy('id');
+        // one level at a time: the branches under the chosen one, each with everything below it; a press goes one level down
+        $tree = Clan::tree($user);
+        $counts = $families()->toBase()->selectRaw('clan_id, count(*) as n')->groupBy('clan_id')->pluck('n', 'clan_id');
+        $here = $clan ?: ($user->clan_id ?: null);
+        $byClan = [];
+        $down = [];
+        foreach ($tree as $id => $row) {
+            if ($here ? ($row['clan']->parent_id === $here && $id !== $here) : $row['depth'] === 0) {
+                if ($n = (int) $counts->only($row['ids'])->sum()) {
+                    $byClan[$row['clan']->label()] = $n + ($byClan[$row['clan']->label()] ?? 0);
+                    $down[$row['clan']->label()] = route('dashboard', ['clan' => $id]);
+                }
+            }
+        }
+        if ($here && ($n = (int) ($counts[$here] ?? 0))) {
+            $byClan[$byClan ? __('Directly in :name', ['name' => $tree[$here]['clan']->label()]) : $tree[$here]['clan']->label()] = $n;
+        }
 
         $needs = null;
         if ($user->can('needs.view')) {
@@ -49,7 +64,7 @@ class DashboardController extends Controller
         }
 
         return view('dashboard', [
-            'user' => $user, 'waiting' => $waiting, 'clans' => $clans, 'clan' => $clan, 'needs' => $needs,
+            'user' => $user, 'waiting' => $waiting, 'clans' => $clans, 'clan' => $clan, 'above' => $clan && $tree[$clan]['depth'] > 0 ? $tree[$clan]['clan']->parent_id : null, 'needs' => $needs,
             'figures' => [
                 'families' => $families()->count(), 'people' => (int) $sum->n, 'men' => (int) $sum->men, 'women' => (int) $sum->women, 'children' => (int) $sum->children,
                 'ageless' => (int) $sum->ageless, 'orphans' => $orphans, 'helpers' => (int) $sum->helpers, 'verified' => (int) $sum->verified,
@@ -57,7 +72,7 @@ class DashboardController extends Controller
                     ->orWhere(fn ($i) => $i->whereNull('country')->whereHas('family', fn ($f) => $f->where('country', '!=', 'Afghanistan'))))->count(),
             ],
             'charts' => [
-                ['Families by branch', 'clan', $this->top($byClan->mapWithKeys(fn ($n, $id) => [$labels[$id]?->label() ?? '?' => $n]))],
+                ['Families by branch', 'clan', $this->top($byClan), $down],
                 ['Families by province', 'province', $this->top($families()->where('country', 'Afghanistan')->toBase()->selectRaw("coalesce(province, '') as p, count(*) as n")->groupBy('p')->pluck('n', 'p')->mapWithKeys(fn ($n, $p) => [$p === '' ? __('Not written') : __($p) => $n]))],
                 ['Families by country', 'country', $this->top($families()->toBase()->selectRaw('country, count(*) as n')->groupBy('country')->pluck('n', 'country')->mapWithKeys(fn ($n, $c) => [__($c) => $n]))],
                 ['Education of adults', 'education', $this->ordered($people()->where('birth_year', '<=', $adultFrom), 'education', Person::EDUCATION)],

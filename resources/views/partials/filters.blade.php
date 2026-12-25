@@ -4,7 +4,7 @@
     </div>
     @foreach ($filters as $name => [$all, $options])
         <div class="col-6 col-md-auto">
-            <select class="form-select" name="{{ $name }}" aria-label="{{ $all }}" onchange="this.form.submit()" data-plain>
+            <select class="form-select" name="{{ $name }}" aria-label="{{ $all }}" onchange="this.form.submit()" {{ $name === 'clan' && count($options) > 8 ? 'data-search' : 'data-plain' }}>
                 <option value="">{{ $all }}</option>
                 @foreach ($options as $value => $text)
                     <option value="{{ $value }}" @selected((string) request($name) === (string) $value)>{{ $text }}</option>

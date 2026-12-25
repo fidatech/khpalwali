@@ -71,7 +71,7 @@ class CentralTest extends TestCase
         $this->owner();
         $a = $this->clan('A');
         $b = $this->clan('B', $a);
-        $this->put('/branches/'.$a->id, ['name' => 'A', 'parent_id' => $b->id, 'is_active' => 1])->assertSessionHas('danger');
+        $this->put('/branches/'.$a->id, ['name' => 'A', 'parent_id' => $b->id, 'is_active' => 1])->assertSessionHasErrors('parent_id');
         $this->assertNull($a->fresh()->parent_id);
         $this->delete('/branches/'.$a->id)->assertSessionHas('danger');
         $this->assertSame([$a->id, $b->id], Clan::withUnder($a->id));

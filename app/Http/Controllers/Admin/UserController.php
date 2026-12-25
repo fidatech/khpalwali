@@ -44,7 +44,7 @@ class UserController extends CrudController
             ['name' => 'role', 'label' => 'Role', 'type' => 'select', 'virtual' => true, 'value' => $record?->roles->first()?->name,
                 'options' => Role::orderBy('name')->pluck('name')->mapWithKeys(fn (string $n) => [$n => __($n)])->all(), 'rules' => ['required', 'exists:roles,name']],
             ['name' => 'clan_id', 'label' => 'Works only with this branch', 'type' => 'select', 'search' => true,
-                'options' => Clan::where('is_active', true)->orderBy('name')->get()->mapWithKeys(fn (Clan $c) => [$c->id => $c->label()])->all(),
+                'options' => Clan::options(request()->user()),
                 'rules' => ['nullable', 'required_if:role,'.Roles::REPRESENTATIVE, Rule::exists('clans', 'id')->whereNull('deleted_at')],
                 'help' => 'Leave empty for someone who works with every branch. A family representative always has one.'],
             ['name' => 'person_id', 'label' => 'His or her own record in the register', 'type' => 'person', 'rules' => ['nullable', 'integer', Rule::exists('people', 'id')->whereNull('deleted_at')],

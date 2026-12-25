@@ -65,7 +65,7 @@
             <div class="card-body">
                 <dl class="kfacts">
                     <dt>{{ __('Code') }}</dt><dd dir="ltr">{{ $person->code }}</dd>
-                    <dt>{{ __('Branch') }}</dt><dd>{{ $person->clan?->label() ?? '—' }}</dd>
+                    <dt>{{ __('Branch') }}</dt><dd>{{ $person->clan?->path() ?? '—' }}</dd>
                     <dt>{{ __('Family') }}</dt><dd>@if ($person->family && $user->mayOpenClan($person->family->clan_id))<a href="{{ route('families.show', ['id' => $person->family_id]) }}" dir="ltr">{{ $person->family->code }}</a> · {{ __($P::RELATIONS[$person->relation] ?? '') }}@else—@endif</dd>
                     <dt>{{ $person->is_living ? __('Born') : __('Lived') }}</dt><dd>{{ $person->years() ?: '—' }}@if ($person->age() !== null) <span class="text-muted">({{ __(':n years', ['n' => $person->age()]) }})</span>@endif</dd>
                     @if ($person->marital_status)<dt>{{ __('Marriage') }}</dt><dd>{{ __($P::MARITAL[$person->marital_status]) }}</dd>@endif

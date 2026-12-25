@@ -59,3 +59,9 @@
 
 .test-site { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 100%; margin-bottom: 14px; padding: 9px 14px; border: 1px solid #e0b354; border-radius: 10px; background: #fff6df; color: #6b4a00; font-size: 14px; font-weight: 600; text-align: center; }
 [data-bs-theme="dark"] .test-site { background: #3a2e10; border-color: #7d6222; color: #f5d98f; }
+
+/* the branches of the tribe, one step in for every level */
+.bt-name { display: flex; align-items: flex-start; gap: 8px; padding-inline-start: calc(var(--d) * 26px); }
+.bt-turn { flex: none; width: 14px; height: 14px; border-inline-start: 2px solid var(--border); border-block-end: 2px solid var(--border); border-end-start-radius: 6px; opacity: .9; }
+.kb-label a { color: inherit; text-decoration: underline; text-decoration-color: var(--border); text-underline-offset: 3px; }
+@media (max-width: 767.98px) { .bt-name { padding-inline-start: calc(var(--d) * 14px); } }

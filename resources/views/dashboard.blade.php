@@ -7,7 +7,8 @@
 @section('content')
 <x-page-header :title="__('app.dashboard.title')" icon="gauge-high" :subtitle="$figures ? ($user->clan?->label() ?? null) : null">
     @if ($figures && count($clans) > 1)
-        <form method="GET" class="no-print"><select class="form-select" name="clan" onchange="this.form.submit()" aria-label="{{ __('Branch') }}" data-plain><option value="">{{ __('Every branch') }}</option>@foreach ($clans as $id => $name)<option value="{{ $id }}" @selected($clan === $id)>{{ $name }}</option>@endforeach</select></form>
+        @if ($clan)<a class="btn btn-outline-soft" href="{{ route('dashboard', array_filter(['clan' => $above])) }}"><x-icon name="arrow-up" class="me-1" /> {{ __('One level up') }}</a>@endif
+        <form method="GET" class="no-print"><select class="form-select" name="clan" onchange="this.form.submit()" aria-label="{{ __('Branch') }}" data-search><option value="">{{ __('Every branch') }}</option>@foreach ($clans as $id => $name)<option value="{{ $id }}" @selected($clan === $id)>{{ $name }}</option>@endforeach</select></form>
     @endif
     @can('families.manage')<a class="btn btn-primary" href="{{ route('families.create') }}"><x-icon name="plus" class="me-1" /> {{ __('Register a family') }}</a>@endcan
 </x-page-header>
@@ -52,6 +53,6 @@
         </section>
     @endif
 
-    <div class="row g-3 mt-0">@foreach ($charts as [$title, $key, $rows])<div class="col-12 col-lg-6 {{ $loop->first ? 'col-xl-6' : '' }}"><x-bars :title="$title" :rows="$rows" /></div>@endforeach</div>
+    <div class="row g-3 mt-0">@foreach ($charts as $chart)<div class="col-12 col-lg-6"><x-bars :title="$chart[0]" :rows="$chart[2]" :links="$chart[3] ?? []" /></div>@endforeach</div>
 @endif
 @endsection

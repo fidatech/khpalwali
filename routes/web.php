@@ -83,6 +83,8 @@ Route::middleware('tenant')->group(function () use ($crud) {
         Route::post('messages/read', [PreferenceController::class, 'readNotices'])->name('notices.read');
 
         // the register
+        Route::get('branches/many', [ClanController::class, 'many'])->name('clans.many');
+        Route::post('branches/many', [ClanController::class, 'storeMany'])->name('clans.many.store');
         $crud('branches', ClanController::class, 'clans');
 
         Route::get('families', [FamilyController::class, 'index'])->name('families.index');

@@ -77,7 +77,7 @@
             <div class="card-body">
                 <dl class="kfacts">
                     <dt>{{ __('Code') }}</dt><dd dir="ltr">{{ $family->code }}</dd>
-                    <dt>{{ __('Branch') }}</dt><dd>{{ $family->clan->label() }}</dd>
+                    <dt>{{ __('Branch') }}</dt><dd>{{ $family->clan->path() }}</dd>
                     <dt>{{ __('Country') }}</dt><dd>{{ __($family->country) }}</dd>
                     <dt>{{ __('Province') }}</dt><dd>{{ $family->province ? __($family->province) : '—' }}</dd>
                     <dt>{{ __('District or city') }}</dt><dd>{{ $family->district ?: '—' }}</dd>
