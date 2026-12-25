@@ -1,0 +1,50 @@
+Families by branch
+Families by province
+Families by country
+Education of adults
+Work of adults
+Records to verify
+Families to visit
+Decisions for the shura
+Families
+People
+Men
+Women
+Children under 18
+Children without a father
+Live abroad
+Offer their skill
+People in the house
+People who earn
+Income of the whole family in a month (AFN)
+People who are seriously ill or disabled
+Debt of the family (AFN)
+Write 0 when there is none.
+House
+Food
+First visitor
+Second visitor
+Font of Dari text
+Font of Pashto text
+Deceased
+Not verified
+year of birth
+year of death
+First administrator
+created
+updated
+deleted
+restored
+verified
+visited
+viewed contacts
+downloaded
+signed in
+Branch name
+Is a part of
+Active
+Full name
+Email address
+Branch
+Role
+May sign in

@@ -1,0 +1,58 @@
+/* Khpalwali: the colour of the system, and what the ERP styles do not have. */
+[data-primary="khpal"] { --primary: #0f766e; --primary-rgb: 15, 118, 110; --primary-600: #115e59; --primary-soft: #e6f4f2; --brand-from: #14968b; --brand-to: #0b4f5c; }
+[data-bs-theme="dark"][data-primary="khpal"] { --primary: #2bb3a5; --primary-rgb: 43, 179, 165; --primary-600: #229488; --primary-soft: rgba(43, 179, 165, .16); }
+
+/* facts of a family or a person */
+.kfacts { display: grid; grid-template-columns: minmax(110px, auto) 1fr; gap: 9px 18px; margin: 0 0 12px; }
+.kfacts dt { font-weight: 600; font-size: 13px; color: var(--muted); }
+.kfacts dd { margin: 0; color: var(--heading); overflow-wrap: anywhere; }
+.kfacts dd[dir="ltr"] { text-align: start; }
+[dir="rtl"] .kfacts dd[dir="ltr"] { text-align: right; }
+
+/* find a person */
+.pp { position: relative; }
+.pp-clear { position: absolute; top: 50%; inset-inline-end: 8px; transform: translateY(-50%); width: 28px; height: 28px; border: 0; border-radius: 50%; background: var(--hover); color: var(--muted); }
+.pp-list { position: absolute; z-index: 1060; top: calc(100% + 4px); inset-inline: 0; margin: 0; padding: 6px; list-style: none; max-height: 280px; overflow-y: auto; background: var(--card); border: 1px solid var(--border); border-radius: 12px; box-shadow: var(--shadow-lg); }
+.pp-list li { padding: 10px 12px; border-radius: 8px; cursor: pointer; color: var(--heading); font-size: 14px; }
+.pp-list li[aria-selected="true"], .pp-list li[role="option"]:hover { background: var(--primary-soft); }
+.pp-list li:not([role="option"]) { color: var(--muted); cursor: default; }
+
+/* counts as bars */
+.kb { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.kb-row { display: grid; grid-template-columns: minmax(90px, 34%) 1fr minmax(34px, auto); align-items: center; gap: 12px; font-size: 13.5px; }
+.kb-label { color: var(--heading); overflow-wrap: anywhere; line-height: 1.35; }
+.kb-track { height: 14px; }
+.kb-bar { display: block; height: 100%; min-width: 3px; background: var(--primary); border-start-end-radius: 4px; border-end-end-radius: 4px; }
+.kb-n { text-align: end; font-weight: 700; color: var(--heading); font-variant-numeric: tabular-nums; }
+
+/* need of families: one bar, and the words with their numbers under it */
+.needbar { display: flex; gap: 2px; height: 22px; border-radius: 6px; overflow: hidden; }
+.needbar span { min-width: 4px; flex-basis: 0; }
+.nb-urgent { background: #c0362c; } .nb-high { background: #e8912d; } .nb-medium { background: #3f7fd0; } .nb-none { background: #2f9e62; } .nb-unknown { background: #a3abb8; }
+.needkey { display: flex; flex-wrap: wrap; gap: 8px 22px; margin-top: 14px; }
+.needkey a { display: inline-flex; align-items: center; gap: 8px; color: var(--heading); text-decoration: none; font-size: 14px; }
+.needkey a:hover { text-decoration: underline; }
+.needkey i { width: 12px; height: 12px; border-radius: 3px; }
+
+/* the family tree */
+.tree-card { position: relative; overflow: hidden; }
+.tree-view { height: min(68vh, 640px); min-height: 380px; cursor: grab; touch-action: none; background: var(--bg); }
+.tree-view.is-moving { cursor: grabbing; }
+.tree-view svg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
+.tree-tools { position: absolute; top: 12px; inset-inline-end: 12px; display: flex; gap: 6px; z-index: 2; }
+.tree-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--border); font-size: 13px; }
+.tree-legend span { display: inline-flex; align-items: center; gap: 7px; }
+.tl { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; background: var(--card); }
+.tl.m { border-color: var(--primary); } .tl.f { border-color: #a24d9c; } .tl.late { border-color: var(--muted); border-style: dashed; }
+.tn-box { fill: var(--card); stroke-width: 1.6; }
+.tn.is-m .tn-box { stroke: var(--primary); } .tn.is-f .tn-box { stroke: #a24d9c; } .tn.is-late .tn-box { stroke-dasharray: 5 4; fill: var(--bg); }
+.tn.is-root .tn-box { stroke-width: 3; }
+.tn { cursor: pointer; }
+.tn:focus-visible { outline: none; } .tn:focus-visible .tn-box { stroke-width: 3.5; }
+.tn-name { font-size: 14px; font-weight: 700; fill: var(--heading); text-anchor: middle; }
+.tn-sub { font-size: 11px; fill: var(--muted); text-anchor: middle; }
+.tn-line { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: 1.4; }
+.tn-more circle { fill: var(--primary); } .tn-more text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; }
+.tn-open { fill: var(--primary); font-size: 11px; font-weight: 700; text-anchor: middle; text-decoration: underline; }
+.tree-above { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
+[dir="rtl"] .tree-sep svg { transform: scaleX(-1); }
