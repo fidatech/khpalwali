@@ -32,6 +32,9 @@ return [
     |
     */
 
+    // a site for trying the system: every page says that nothing here is real
+    'test_site' => (bool) env('APP_TEST_SITE', false),
+
     'env' => env('APP_ENV', 'production'),
 
     /*

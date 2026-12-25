@@ -56,3 +56,6 @@
 .tn-open { fill: var(--primary); font-size: 11px; font-weight: 700; text-anchor: middle; text-decoration: underline; }
 .tree-above { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
 [dir="rtl"] .tree-sep svg { transform: scaleX(-1); }
+
+.test-site { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; max-width: 100%; margin-bottom: 14px; padding: 9px 14px; border: 1px solid #e0b354; border-radius: 10px; background: #fff6df; color: #6b4a00; font-size: 14px; font-weight: 600; text-align: center; }
+[data-bs-theme="dark"] .test-site { background: #3a2e10; border-color: #7d6222; color: #f5d98f; }

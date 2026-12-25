@@ -22,7 +22,7 @@ class TenantsCreate extends Command
 
     public function handle(TenantManager $manager): int
     {
-        $password = $this->option('owner-password');
+        $password = $this->option('owner-password') ?? (getenv('OWNER_PASSWORD') ?: null);   // the variable keeps it out of the list of processes
         $data = [
             'slug' => strtolower((string) $this->argument('slug')),
             'name' => (string) ($this->option('name') ?? $this->ask('Name of the community')),

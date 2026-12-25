@@ -27,6 +27,19 @@ class TenantDatabase
             return;
         }
 
+        // made beforehand: it has to be there, and empty
+        if (config('tenancy.databases_ready')) {
+            $connection = DB::connection($this->tenancy->central());
+            if ($connection->selectOne('select count(*) as n from information_schema.schemata where schema_name = ?', [$name])->n < 1) {
+                throw new InvalidArgumentException("The database $name is not there yet. Create it first and give the MySQL user its rights.");
+            }
+            if ($connection->selectOne('select count(*) as n from information_schema.tables where table_schema = ?', [$name])->n > 0) {
+                throw new InvalidArgumentException("The database $name already holds tables.");
+            }
+
+            return;
+        }
+
         // cPanel hosting: the panel makes the database and gives the MySQL user of the system its rights on it
         if ($this->cpanel->enabled()) {
             $this->cpanel->createDatabase($name, (string) config('database.connections.'.$this->tenancy->central().'.username'));
@@ -48,6 +61,11 @@ class TenantDatabase
                 unlink($file);
             }
 
+            return;
+        }
+
+        // a database made by hand is also removed by hand
+        if (config('tenancy.databases_ready')) {
             return;
         }
 

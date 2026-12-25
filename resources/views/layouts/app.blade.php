@@ -14,6 +14,7 @@
         @include('partials.topbar')
         <main class="app-content">
             <div class="content-container">
+                @include('partials.test-site')
                 @yield('content')
             </div>
         </main>

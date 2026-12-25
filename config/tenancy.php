@@ -14,6 +14,9 @@ return [
     'central_domains' => array_values(array_filter(array_map('trim', explode(',', (string) env('CENTRAL_DOMAINS', 'localhost,127.0.0.1,admin.khpalwali.test'))))),
     'base_domain' => env('TENANT_BASE_DOMAIN', 'khpalwali.test'),
     'database_prefix' => env('TENANT_DATABASE_PREFIX', 'khp_'),
+    // the databases are made beforehand by the server's owner, and the system only fills them (a MySQL user
+    // of shared hosting may not create databases, and its panel token is better not kept on a test site)
+    'databases_ready' => (bool) env('TENANT_DATABASES_READY', false),
     'sqlite_path' => storage_path('tenants'),
     'cpanel' => [
         'user' => env('CPANEL_USER'),

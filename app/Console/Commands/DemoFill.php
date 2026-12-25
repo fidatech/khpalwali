@@ -20,6 +20,8 @@ class DemoFill extends Command
 
     protected $description = 'Fill an empty community with invented families (only for trying the system)';
 
+    private string $password = '';
+
     private const MEN = ['احمد', 'محمود', 'کریم', 'رحیم', 'نجیب', 'فرید', 'حمید', 'سلیم', 'جمال', 'داوود', 'یوسف', 'عمر', 'بلال', 'طارق', 'هارون', 'ادریس', 'قاسم', 'نعیم', 'وحید', 'شفیق'];
 
     private const WOMEN = ['زهرا', 'مریم', 'فاطمه', 'لیلا', 'نازنین', 'شیما', 'حوا', 'عایشه', 'صفیه', 'رقیه', 'پروین', 'گلالی', 'زرمینه', 'حلیمه', 'ملالی'];
@@ -41,9 +43,16 @@ class DemoFill extends Command
 
                 return self::FAILURE;
             }
+            // "password123" is written in the public code: a site that others can reach gets its own
+            $this->password = getenv('DEMO_PASSWORD') ?: 'password123';
+            if (! app()->environment('local', 'testing') && strlen($this->password) < 12) {
+                $this->error('Set DEMO_PASSWORD (12 letters or more) on a site that others can open.');
+
+                return self::FAILURE;
+            }
             mt_srand(7);
             $this->fill($register, max(4, (int) $this->option('families')));
-            $this->info(Family::count().' families and '.Person::count().' people, all invented. Users: rep@, coord@, shura@, visitor1@ and visitor2@demo.test, password "password123".');
+            $this->info(Family::count().' families and '.Person::count().' people, all invented. Users: rep@, coord@, shura@, visitor1@ and visitor2@demo.test, password: '.($this->password === 'password123' ? 'password123' : 'as in DEMO_PASSWORD').'.');
 
             return self::SUCCESS;
         });
@@ -58,7 +67,7 @@ class DemoFill extends Command
         $people = ['rep' => ['Family Representative', $clans[0]->id], 'coord' => ['Coordinator', null], 'shura' => ['Shura Member', null], 'visitor1' => ['Field Staff', null], 'visitor2' => ['Field Staff', null]];
         $users = [];
         foreach ($people as $key => [$role, $clan]) {
-            $users[$key] = User::create(['name' => ucfirst($key).' (sample)', 'email' => $key.'@demo.test', 'password' => 'password123', 'clan_id' => $clan]);
+            $users[$key] = User::create(['name' => ucfirst($key).' (sample)', 'email' => $key.'@demo.test', 'password' => $this->password, 'clan_id' => $clan]);
             $users[$key]->assignRole($role);
         }
 
