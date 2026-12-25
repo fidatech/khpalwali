@@ -162,7 +162,6 @@
  "Forefathers": "نیکونه",
  "Bigger": "لوی",
  "Smaller": "کوچنی",
- "more": "نور",
  "Married to": "واده یې کړی له",
  "Man": "نارینه",
  "Woman": "ښځه",
@@ -581,5 +580,17 @@
  ":count branch was added.|:count branches were added.": ":count څانګه زیاته شوه.|:count څانګې زیاتې شوې.",
  "Line :n has no name, or a name that is too long.": ":n کرښه نوم نه لري یا یې نوم ډېر اوږد دی.",
  "Line :n goes down more than one level at once.": ":n کرښه یوځل له یوې درجې زیاته ښکته شوې ده.",
- "In English letters, for example Babar Khail": "په انګلیسي تورو، لکه Babar Khail"
+ "In English letters, for example Babar Khail": "په انګلیسي تورو، لکه Babar Khail",
+ "Tree of the tribe": "د قوم ونه",
+ "directly in this branch": "نېغ په دې څانګه کې",
+ "List of families": "د کورنیو لېست",
+ ":count more": ":count نور",
+ "Shape": "بڼه",
+ "Sideways": "افقي",
+ "Downwards": "عمودي",
+ "Full screen": "بشپړه پاڼه",
+ "Save as picture": "د عکس په بڼه خوندي کړئ",
+ "Branches as a list": "د څانګو لېست",
+ "Find a branch…": "څانګه ولټوئ…",
+ "Press a box to open or close what is under it. Drag to move, two fingers to zoom.": "د پرانیستلو یا تړلو لپاره خانه کېکاږئ. د خوځولو لپاره یې راکاږئ او په دوو ګوتو یې لویه یا کوچنۍ کړئ."
 }

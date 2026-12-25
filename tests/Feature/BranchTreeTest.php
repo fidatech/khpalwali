@@ -87,4 +87,34 @@ class BranchTreeTest extends TestCase
         $this->get('/families/create')->assertOk()->assertSee('A One Deep')->assertDontSee('Salih Khail');
         $this->get('/branches/many')->assertForbidden();
     }
+
+    public function test_the_tree_of_the_tribe_goes_from_the_tribe_to_the_members(): void
+    {
+        $this->owner();
+        $this->post('/branches/many', ['list' => self::LIST]);
+        $by = Clan::all()->keyBy('name');
+        $deep = $this->family($by['A One Deep'], head: ['name' => 'Deepman']);
+        $this->person(['name' => 'Parwana', 'gender' => 'f', 'name_visible' => false, 'father_name' => 'Jamil', 'relation' => 'wife', 'family_id' => $deep->id, 'clan_id' => $deep->clan_id]);
+        $this->family($by['Babar Khail'], head: ['name' => 'Topman']);
+
+        $tree = $this->get('/tribe')->assertOk()->viewData('tree');
+        $this->assertSame(['tribe', 'Test Tribe', '2 families · 3 people'], [$tree['kind'], $tree['name'], $tree['sub']]);
+        $babar = collect($tree['children'])->firstWhere('name', 'Babar Khail');
+        $this->assertSame(['Akhtar Khail', 'Salih Khail', '1 family'], array_column($babar['children'], 'name'));
+        $this->assertSame('2 families · 3 people', $babar['sub']);
+
+        $this->actingAs($this->userAs('Shura Member'));
+        $this->getJson('/tribe/branch/'.$by['A One Deep']->id)->assertOk()->assertJsonCount(1, 'children')->assertJsonPath('children.0.name', 'Family of Deepman');
+        $members = $this->getJson('/tribe/family/'.$deep->id)->assertOk();
+        $this->assertSame('Deepman', $members->json('children.0.name'));
+        $this->assertStringNotContainsString('Parwana', $members->getContent());
+
+        $rep = $this->userAs('Family Representative', $by['Salih Khail']);
+        $this->actingAs($rep);
+        $this->assertSame('Salih Khail', $this->get('/tribe')->assertOk()->viewData('tree')['name']);
+        $this->getJson('/tribe/branch/'.$by['A One Deep']->id)->assertNotFound();
+        $this->getJson('/tribe/family/'.$deep->id)->assertNotFound();
+        $this->actingAs($this->userAs('Field Staff'))->get('/tribe')->assertForbidden();
+        $this->getJson('/tribe/family/'.$deep->id)->assertForbidden();
+    }
 }

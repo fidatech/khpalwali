@@ -39,7 +39,7 @@
 .tree-view { height: min(68vh, 640px); min-height: 380px; cursor: grab; touch-action: none; background: var(--bg); }
 .tree-view.is-moving { cursor: grabbing; }
 .tree-view svg { width: 100%; height: 100%; display: block; user-select: none; -webkit-user-select: none; }
-.tree-tools { position: absolute; top: 12px; inset-inline-end: 12px; display: flex; gap: 6px; z-index: 2; }
+.tree-tools { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
 .tree-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; padding: 10px 16px; border-top: 1px solid var(--border); font-size: 13px; }
 .tree-legend span { display: inline-flex; align-items: center; gap: 7px; }
 .tl { width: 14px; height: 14px; border-radius: 4px; border: 2px solid; background: var(--card); }
@@ -48,10 +48,23 @@
 .tn.is-m .tn-box { stroke: var(--primary); } .tn.is-f .tn-box { stroke: #a24d9c; } .tn.is-late .tn-box { stroke-dasharray: 5 4; fill: var(--bg); }
 .tn.is-root .tn-box { stroke-width: 3; }
 .tn { cursor: pointer; }
-.tn:focus-visible { outline: none; } .tn:focus-visible .tn-box { stroke-width: 3.5; }
+.tn:focus, .tn:focus-visible { outline: none; } .tn:focus-visible .tn-box { stroke-width: 3.5; }
 .tn-name { font-size: 14px; font-weight: 700; fill: var(--heading); text-anchor: middle; }
 .tn-sub { font-size: 11px; fill: var(--muted); text-anchor: middle; }
 .tn-line { fill: none; stroke: var(--muted); stroke-opacity: .55; stroke-width: 1.4; }
+.tn.is-tribe .tn-box { fill: #0b4f5c; stroke: #0b4f5c; } .tn.is-tribe .tn-name, .tn.is-tribe .tn-sub { fill: #fff; } .tn.is-tribe .tn-name { font-size: 16px; }
+.tn.is-branch .tn-box { stroke: var(--primary); }
+.tn.is-branch.lv1 .tn-box { fill: #0f766e; stroke: #0f766e; } .tn.is-branch.lv1 .tn-name, .tn.is-branch.lv1 .tn-sub, .tn.is-branch.lv1 .tn-open { fill: #fff; }
+.tn.is-branch.lv2 .tn-box { fill: #bfe3de; stroke: #5fb0a6; } .tn.is-branch.lv2 .tn-name { fill: #0b3b38; } .tn.is-branch.lv2 .tn-sub, .tn.is-branch.lv2 .tn-open { fill: #17544f; }
+.tn.is-branch.lv3 .tn-box { fill: #e4f3f1; stroke: #8fcac2; } .tn.is-branch.lv3 .tn-name { fill: #0b3b38; } .tn.is-branch.lv3 .tn-sub, .tn.is-branch.lv3 .tn-open { fill: #2b5f5a; }
+.tn.is-family .tn-box { stroke: #c98a1b; } .tn.is-family .tn-open { fill: #8a5a00; } [data-bs-theme="dark"] .tn.is-family .tn-open { fill: #e9b654; }
+.tn.is-group .tn-box { fill: var(--bg); stroke: #c98a1b; stroke-dasharray: 4 4; }
+.tree-view .tn.is-found .tn-box { stroke: #d9480f; stroke-width: 5; }
+.tl.branch { background: #0f766e; border-color: #0f766e; } .tl.family { border-color: #c98a1b; }
+.tn-more.is-open circle { fill: var(--card); stroke: var(--muted); stroke-width: 1.4; } .tn-more.is-open text { fill: var(--muted); }
+.tree-find { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; } .tree-find .form-control { max-width: 280px; }
+.tree-tools [aria-pressed="true"] { background: var(--primary); color: #fff; }
+.tree-card:fullscreen { display: flex; flex-direction: column; border-radius: 0; } .tree-card:fullscreen .tree-view { flex: 1; height: auto; }
 .tn-more circle { fill: var(--primary); } .tn-more text { fill: #fff; font-size: 12px; font-weight: 700; text-anchor: middle; }
 .tn-open { fill: var(--primary); font-size: 11px; font-weight: 700; text-anchor: middle; text-decoration: underline; }
 .tree-above { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }

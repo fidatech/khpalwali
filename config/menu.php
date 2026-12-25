@@ -11,6 +11,7 @@
 return [
     ['label' => 'Dashboard', 'icon' => 'gauge-high', 'route' => 'dashboard'],
     ['heading' => 'Register'],
+    ['label' => 'Tree of the tribe', 'icon' => 'folder-tree', 'route' => 'tribe.index', 'active' => 'tribe.*', 'can' => 'clans.view'],
     ['label' => 'Families', 'icon' => 'house', 'route' => 'families.index', 'active' => 'families.*', 'can' => 'families.view'],
     ['label' => 'People', 'icon' => 'users', 'route' => 'people.index', 'active' => 'people.*', 'can' => 'families.view'],
     ['label' => 'Family tree', 'icon' => 'sitemap', 'route' => 'tree.index', 'active' => 'tree.*', 'can' => 'families.view'],

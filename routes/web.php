@@ -14,6 +14,7 @@ use App\Http\Controllers\PersonController;
 use App\Http\Controllers\PreferenceController;
 use App\Http\Controllers\SettingsController;
 use App\Http\Controllers\TreeController;
+use App\Http\Controllers\TribeController;
 use App\Http\Controllers\VerifyController;
 use Illuminate\Support\Facades\Route;
 
@@ -111,6 +112,9 @@ Route::middleware('tenant')->group(function () use ($crud) {
         Route::post('people/{id}/marriages', [PersonController::class, 'marry'])->name('people.marry');
         Route::post('people/{id}/marriages/{marriage}', [PersonController::class, 'endMarriage'])->name('people.marriage')->whereNumber('marriage');
 
+        Route::get('tribe', [TribeController::class, 'index'])->name('tribe.index');
+        Route::get('tribe/branch/{id}', [TribeController::class, 'families'])->name('tribe.families');
+        Route::get('tribe/family/{id}', [TribeController::class, 'members'])->name('tribe.members');
         Route::get('tree', [TreeController::class, 'index'])->name('tree.index');
         Route::get('tree/{id}/data', [TreeController::class, 'data'])->name('tree.data');
         Route::get('verify', VerifyController::class)->name('verify.index');

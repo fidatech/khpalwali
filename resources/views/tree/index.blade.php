@@ -14,12 +14,7 @@
         </nav>
     @endif
     <div class="card tree-card">
-        <div class="tree-tools no-print">
-            <button type="button" class="btn btn-sm btn-light-secondary" data-tree-zoom="in" aria-label="{{ __('Bigger') }}">+</button>
-            <button type="button" class="btn btn-sm btn-light-secondary" data-tree-zoom="out" aria-label="{{ __('Smaller') }}">−</button>
-            <button type="button" class="btn btn-sm btn-light-secondary" data-tree-zoom="fit">{{ __('Show all') }}</button>
-        </div>
-        <div class="tree-view" data-tree data-more-url="{{ route('tree.data', ['id' => 0]) }}" data-word-more="{{ __('more') }}" data-word-married="{{ __('Married to') }}" tabindex="0" role="group" aria-label="{{ __('Family tree') }}"></div>
+        @include('tree.stage', ['shape' => 'down', 'picture' => null])
         <script type="application/json" data-tree-json>{!! json_encode($tree, JSON_HEX_TAG | JSON_HEX_AMP | JSON_UNESCAPED_UNICODE) !!}</script>
         <div class="tree-legend"><span><i class="tl m"></i>{{ __('Man') }}</span><span><i class="tl f"></i>{{ __('Woman') }}</span><span><i class="tl late"></i>{{ __('Deceased') }}</span><span class="text-muted">{{ __('Press a name to open or close the children. Drag to move.') }}</span></div>
     </div>

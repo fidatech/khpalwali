@@ -10,6 +10,7 @@ nothing of what they registered and has no way into them.
 ## Stage 1 (this version)
 
 - **Register**: branches of the tribe and the branches under them, to any depth (one by one or a whole list at once), families, members, marriages. Doubles are found even when a name is spelled differently.
+- **Tree of the tribe**: the tribe, its branches at every level, their families and the members, in one picture that can be searched, zoomed and saved.
 - **Family tree**: made from father, mother and marriage; more generations load when they are opened.
 - **Two people**: a record is verified by someone other than its writer. A change of what matters asks for a new look.
 - **Need checks**: two visitors, separately. Same level twice: finished. Different levels: the shura decides, never

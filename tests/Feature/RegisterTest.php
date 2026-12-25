@@ -141,7 +141,7 @@ class RegisterTest extends TestCase
         foreach (['en', 'fa', 'ps'] as $locale) {
             $owner->forceFill(['locale' => $locale])->saveQuietly();
             foreach (['/', '/families', '/families/create', '/families/'.$family->id, '/families/'.$family->id.'/edit', '/people', '/people/create?family='.$family->id, '/people/'.$family->head_id, '/people/'.$family->head_id.'/edit', '/people/create?of='.$family->head_id.'&link=father',
-                '/people/create?of='.$family->head_id.'&link=child', '/people/create?of='.$family->head_id.'&link=spouse', '/tree', '/tree?root='.$family->head_id, '/branches', '/branches/create', '/branches/many', '/verify', '/checks', '/visits', '/users', '/users/create', '/roles', '/roles/create', '/permissions', '/audit', '/settings', '/profile', '/password', '/messages'] as $url) {
+                '/people/create?of='.$family->head_id.'&link=child', '/people/create?of='.$family->head_id.'&link=spouse', '/tribe', '/tree', '/tree?root='.$family->head_id, '/branches', '/branches/create', '/branches/many', '/verify', '/checks', '/visits', '/users', '/users/create', '/roles', '/roles/create', '/permissions', '/audit', '/settings', '/profile', '/password', '/messages'] as $url) {
                 $this->actingAs($owner->fresh())->get($url)->assertOk();
             }
         }

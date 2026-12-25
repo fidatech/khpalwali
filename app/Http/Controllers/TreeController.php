@@ -91,9 +91,10 @@ class TreeController extends Controller
         $spouses = $p->gender === 'm' ? $p->marriagesAsHusband->map->wife : $p->marriagesAsWife->map->husband;
 
         return [
-            'id' => $p->id, 'name' => $p->shownName($user), 'code' => $p->code, 'g' => $p->gender, 'living' => $p->is_living, 'years' => $p->years(),
+            'id' => $p->id, 'kind' => 'person', 'name' => $p->shownName($user), 'code' => $p->code, 'link' => $p->code, 'g' => $p->gender, 'living' => $p->is_living, 'years' => $p->years(),
             'ok' => $p->isVerified(), 'url' => route('people.show', ['id' => $p->id], false),
             'spouses' => $spouses->filter()->map(fn (Person $s) => $s->nameOpenTo($user) ? $s->name : ($s->fatherName() ? __('Daughter of :name', ['name' => $s->fatherName()]) : __('Wife')))->values()->all(),
+            'load' => isset($more[$p->id]) ? route('tree.data', ['id' => $p->id], false) : null,
             'more' => isset($more[$p->id]),
             'children' => ($byParent[$p->id] ?? collect())->map(fn (Person $c) => $this->node($c, $byParent, $more, $user))->values()->all(),
         ];

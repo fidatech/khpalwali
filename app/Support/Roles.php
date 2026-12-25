@@ -15,7 +15,7 @@ class Roles
         'Shura Member' => ['clans.view', 'families.view', 'needs.view', 'decisions.manage', 'audit.view'],
         'Coordinator' => ['clans.view', 'families.view', 'families.manage', 'contacts.view', 'women.view', 'verify.manage', 'needs.view', 'needs.manage'],
         // works in one branch only
-        self::REPRESENTATIVE => ['families.view', 'families.manage', 'contacts.view', 'women.view'],
+        self::REPRESENTATIVE => ['clans.view', 'families.view', 'families.manage', 'contacts.view', 'women.view'],
         // opens only the families he was asked to visit
         'Field Staff' => ['visits.manage'],
     ];

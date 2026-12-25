@@ -2,6 +2,7 @@
 
 @section('content')
 <x-page-header :title="__('Branches')" icon="code-branch" :subtitle="$rows->isNotEmpty() ? trans_choice(':count branch|:count branches', $rows->count(), ['count' => $rows->count()]).' · '.trans_choice(':count level|:count levels', $levels, ['count' => $levels]) : null">
+    <a class="btn btn-outline-soft" href="{{ route('tribe.index') }}"><x-icon name="folder-tree" class="me-1" /> {{ __('Tree of the tribe') }}</a>
     @if ($canManage)
         <a class="btn btn-outline-soft" href="{{ route('clans.index', ['deleted' => 1]) }}"><x-icon name="trash" class="me-1" /> {{ __('Deleted') }}</a>
         <a class="btn btn-outline-soft" href="{{ route('clans.many') }}"><x-icon name="list-check" class="me-1" /> {{ __('Add many at once') }}</a>

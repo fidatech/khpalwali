@@ -73,3 +73,6 @@ is-success is-danger is-primary is-warning
 
 # built from data: genders in the tree, tones of need
 is-m is-f is-late is-root nb-urgent nb-high nb-medium nb-none nb-unknown bg-danger bg-warning bg-danger-subtle bg-warning-subtle text-danger text-warning
+
+# trees: built as "is-" + kind and "lv" + level
+is-tribe is-branch is-group is-family is-person is-found is-open lv1 lv2 lv3 lv4

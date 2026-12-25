@@ -162,7 +162,6 @@
  "Forefathers": "نیاکان",
  "Bigger": "بزرگ‌تر",
  "Smaller": "کوچک‌تر",
- "more": "بیشتر",
  "Married to": "ازدواج با",
  "Man": "مرد",
  "Woman": "زن",
@@ -581,5 +580,17 @@
  ":count branch was added.|:count branches were added.": ":count شاخه اضافه شد.|:count شاخه اضافه شد.",
  "Line :n has no name, or a name that is too long.": "سطر :n نام ندارد یا نامش بسیار دراز است.",
  "Line :n goes down more than one level at once.": "سطر :n یک‌باره بیشتر از یک درجه پایین رفته است.",
- "In English letters, for example Babar Khail": "به حروف انگلیسی، مثلاً Babar Khail"
+ "In English letters, for example Babar Khail": "به حروف انگلیسی، مثلاً Babar Khail",
+ "Tree of the tribe": "درخت قوم",
+ "directly in this branch": "مستقیم در این شاخه",
+ "List of families": "لست فامیل‌ها",
+ ":count more": ":count دیگر",
+ "Shape": "شکل",
+ "Sideways": "افقی",
+ "Downwards": "عمودی",
+ "Full screen": "تمام صفحه",
+ "Save as picture": "ذخیره به شکل عکس",
+ "Branches as a list": "لست شاخه‌ها",
+ "Find a branch…": "جستجوی شاخه…",
+ "Press a box to open or close what is under it. Drag to move, two fingers to zoom.": "برای باز یا بسته کردن، خانه را فشار دهید. برای حرکت بکشید و با دو انگشت بزرگ یا کوچک کنید."
 }
