@@ -592,5 +592,7 @@
  "Save as picture": "ذخیره به شکل عکس",
  "Branches as a list": "لست شاخه‌ها",
  "Find a branch…": "جستجوی شاخه…",
- "Press a box to open or close what is under it. Drag to move, two fingers to zoom.": "برای باز یا بسته کردن، خانه را فشار دهید. برای حرکت بکشید و با دو انگشت بزرگ یا کوچک کنید."
+ "Press a box to open or close what is under it. Drag to move, two fingers to zoom.": "برای باز یا بسته کردن، خانه را فشار دهید. برای حرکت بکشید و با دو انگشت بزرگ یا کوچک کنید.",
+ "This form was already saved. It was not saved a second time.": "این فورم قبلاً ثبت شده بود و دوباره ثبت نشد.",
+ "This form is still being saved. Please wait a moment.": "این فورم هنوز در حال ثبت شدن است. لطفاً چند لحظه صبر کنید."
 }
