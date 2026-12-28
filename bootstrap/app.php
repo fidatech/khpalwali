@@ -29,7 +29,9 @@ return Application::configure(basePath: dirname(__DIR__))
 
         // the community is chosen from the address before anything reads the database
         $middleware->web(
-            append: [SetLocale::class, ExportTable::class, StripNumberCommas::class, ConvertShamsiDates::class, EnsureUserIsActive::class],
+            append: [SetLocale::class, ExportTable::class, StripNumberCommas::class, ConvertShamsiDates::class, EnsureUserIsActive::class,
+                // last, after every refusal: a form that arrives twice (slow line, sent again) is saved once
+                \App\Http\Middleware\OncePerForm::class],
             prepend: [InitializeTenancy::class],
         );
         $middleware->alias(['central' => EnsureCentral::class, 'tenant' => EnsureTenant::class]);
